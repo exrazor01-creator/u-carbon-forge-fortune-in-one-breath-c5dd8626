@@ -17,6 +17,11 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    # Read-back verification: the file on disk must hold exactly the entry.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    assert written == ENTRY, "entry.txt does not match ENTRY after write"
+    assert len(written.encode("utf-8")) == len(ENTRY), "byte length changed"
 
 
 if __name__ == "__main__":
